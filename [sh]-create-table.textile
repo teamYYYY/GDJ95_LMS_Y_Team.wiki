@@ -90,3 +90,17 @@ CREATE TABLE `tb_attendance` (
   INDEX `IDX_ATTEND_LECTURE` (`lecture_no`) USING BTREE,
   INDEX `IDX_ATTEND_COURSE` (`course_no`) USING BTREE
 );
+
+CREATE TABLE `tb_assignment` (
+	`assignment_no` INT NOT NULL AUTO_INCREMENT,
+	`course_no` INT NOT NULL,
+	`assignment_title` VARCHAR(200) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`assignment_description` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`assignment_due_date` DATETIME NOT NULL,
+	`assignment_status` TINYINT(1) NOT NULL,
+	`createdate` DATETIME NOT NULL,
+	`updatedate` DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (`assignment_no`) USING BTREE,
+	INDEX `IDX_ASSIGNMENT_DUE` (`assignment_due_date`) USING BTREE,
+	INDEX `IDX_ASSIGNMENT_COURSE` (`course_no`) USING BTREE
+);
