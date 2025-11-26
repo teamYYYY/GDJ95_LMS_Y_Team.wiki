@@ -9,46 +9,58 @@ CREATE TABLE `tb_dept` (
   `dept_name` varchar(100) NOT NULL,
   `dept_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`dept_code`)
-)
+);
+
+---
 
 CREATE TABLE `tb_notice` (
   `university_notice_no` int NOT NULL AUTO_INCREMENT,
-  `university_notice_title` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `university_notice_content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci,
+  `university_notice_title` varchar(200) NOT NULL,
+  `university_notice_content` text,
   `writer_user_no` int NOT NULL,
   `university_notice_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`university_notice_no`),
   KEY `fk_notice_writer` (`writer_user_no`),
   CONSTRAINT `fk_notice_writer` FOREIGN KEY (`writer_user_no`) REFERENCES `tb_sysuser` (`user_no`)
-)
+);
+
+---
 
 CREATE TABLE `tb_sys_auth` (
   `auth_code` varchar(20) NOT NULL,
   `auth_name` varchar(50) NOT NULL,
   `auth_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`auth_code`)
-)
+);
+
+---
 
 CREATE TABLE `tb_sysuser_grade` (
   `grade_code` tinyint NOT NULL,
   `grade_name` varchar(50) NOT NULL,
   `grade_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`grade_code`)
-)
+);
+
+---
 
 CREATE TABLE `tb_sysuser_position` (
-  `position_code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `position_code` varchar(20) NOT NULL,
   `position_name` varchar(50) NOT NULL,
   `position_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`position_code`)
-)
+);
+
+---
 
 CREATE TABLE `tb_sysuser_status` (
   `status_code` varchar(20) NOT NULL,
   `status_name` varchar(50) NOT NULL,
   `status_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`status_code`)
-)
+);
+
+---
 
 CREATE TABLE `tb_sysuser` (
   `user_no` int NOT NULL AUTO_INCREMENT,
@@ -58,14 +70,14 @@ CREATE TABLE `tb_sysuser` (
   `user_name` varchar(50) NOT NULL,
   `user_password` varchar(255) NOT NULL,
   `user_email` varchar(100) NOT NULL,
-  `user_phone` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `user_phone` varchar(20) NOT NULL,
   `user_birth` date NOT NULL,
-  `dept_code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `dept_code` varchar(10) NOT NULL,
   `user_grade` tinyint DEFAULT NULL,
-  `user_position` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `user_addr` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `user_addr_detail` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
-  `user_zipcode` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
+  `user_position` varchar(20) NOT NULL,
+  `user_addr` varchar(255) NOT NULL,
+  `user_addr_detail` varchar(255) NOT NULL,
+  `user_zipcode` varchar(10) NOT NULL,
   `user_last_login` datetime DEFAULT NULL,
   `user_login_fail_cnt` int DEFAULT '0',
   `user_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -82,7 +94,7 @@ CREATE TABLE `tb_sysuser` (
   CONSTRAINT `fk_sysuser_status` FOREIGN KEY (`user_status`) REFERENCES `tb_sysuser_status` (`status_code`),
   CONSTRAINT `tb_sysuser_tb_sysuser_grade_FK` FOREIGN KEY (`user_grade`) REFERENCES `tb_sysuser_grade` (`grade_code`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `tb_sysuser_tb_sysuser_position_FK` FOREIGN KEY (`user_position`) REFERENCES `tb_sysuser_position` (`position_code`) ON DELETE RESTRICT ON UPDATE RESTRICT
-)
+);
 
 
 ***
