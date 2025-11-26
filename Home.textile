@@ -1,0 +1,84 @@
+CREATE TABLE `tb_course` (
+	`course_no` INT NOT NULL AUTO_INCREMENT,
+	`professor_user_no` INT NOT NULL,
+	`course_year` INT NOT NULL,
+	`course_semester` TINYINT(1) NOT NULL,
+	`course_name` VARCHAR(200) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`course_description` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`course_capacity` INT NOT NULL,
+	`course_score` INT NOT NULL,
+	`course_classroom` VARCHAR(50) NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`course_status` TINYINT(1) NOT NULL,
+	`createdate` DATETIME NOT NULL,
+	`updatedate` DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (`course_no`) USING BTREE,
+	INDEX `IDX_COURSE_PROFESSOR` (`professor_user_no`) USING BTREE,
+	INDEX `IDX_COURSE_YEAR_SEMESTER` (`course_year`, `course_semester`) USING BTREE
+);
+
+CREATE TABLE `tb_course_notice` (
+	`course_notice_no` INT NOT NULL AUTO_INCREMENT,
+	`course_no` INT NOT NULL,
+	`writer_user_no` INT NOT NULL,
+	`course_notice_title` VARCHAR(200) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`course_notice_content` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`course_notice_view_count` INT NOT NULL,
+	`createdate` DATETIME NOT NULL,
+	`updatedate` DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (`course_notice_no`) USING BTREE,
+	INDEX `IDX_COURSE_NOTICE_COURSE` (`course_no`) USING BTREE
+);
+
+CREATE TABLE `tb_lecture_video` (
+	`lecture_no` INT NOT NULL AUTO_INCREMENT,
+	`course_no` INT NOT NULL,
+	`lecture_title` VARCHAR(200) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`lecture_description` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`lecture_sequence_no` INT NOT NULL,
+	`lecture_video_url` VARCHAR(255) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`lecture_duration_sec` INT NULL DEFAULT NULL,
+	`lecture_status` TINYINT(1) NOT NULL,
+	`createdate` DATETIME NOT NULL,
+	`updatedate` DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (`lecture_no`) USING BTREE,
+	INDEX `IDX_LECTURE_VIDEO_COURSE` (`course_no`) USING BTREE,
+	INDEX `IDX_LECTURE_VIDEO_COURSE_SEQ` (`course_no`, `lecture_sequence_no`) USING BTREE
+);
+
+CREATE TABLE `tb_grade` (
+	`grade_no` INT NOT NULL AUTO_INCREMENT,
+	`student_user_no` INT NOT NULL,
+	`course_no` INT NOT NULL,
+	`grade_value` VARCHAR(5) NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`grade_score` DOUBLE(5,2) NULL DEFAULT NULL,
+	`createdate` DATETIME NOT NULL,
+	PRIMARY KEY (`grade_no`) USING BTREE,
+	INDEX `IDX_GRADE_STUDENT` (`student_user_no`) USING BTREE,
+	INDEX `IDX_GRADE_COURSE` (`course_no`) USING BTREE
+);
+
+CREATE TABLE `tb_course_question_answer` (
+	`answer_no` INT NOT NULL AUTO_INCREMENT,
+	`course_question_no` INT NOT NULL,
+	`writer_user_no` INT NOT NULL,
+	`answer_content` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
+	`createdate` DATETIME NOT NULL,
+	PRIMARY KEY (`answer_no`) USING BTREE
+);
+
+CREATE TABLE `tb_attendance` (
+	`attendance_no` INT NOT NULL AUTO_INCREMENT,
+	`student_user_no` INT NOT NULL,
+	`course_no` INT NOT NULL,
+	`lecture_no` INT NOT NULL,
+	`attendance_status` TINYINT(1) NOT NULL,
+	`createdate` DATETIME NOT NULL,
+	`updatedate` DATETIME NULL DEFAULT NULL,
+	PRIMARY KEY (`attendance_no`) USING BTREE,
+	UNIQUE INDEX `IDX_ATTEND_STUDENT_COURSE_LECTURE` (`student_user_no`, `course_no`, `lecture_no`) USING BTREE,
+	INDEX `IDX_ATTEND_STUDENT` (`student_user_no`) USING BTREE,
+	INDEX `IDX_ATTEND_LECTURE` (`lecture_no`) USING BTREE,
+	INDEX `IDX_ATTEND_COURSE` (`course_no`) USING BTREE
+);
+
+
