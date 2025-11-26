@@ -1,106 +1,146 @@
-CREATE TABLE `tb_course` (
-  `course_no` INT NOT NULL AUTO_INCREMENT,
-  `professor_user_no` INT NOT NULL,
-  `course_year` INT NOT NULL,
-  `course_semester` TINYINT NOT NULL,
-  `course_name` VARCHAR(255) NOT NULL,
-  `course_description` TEXT NULL DEFAULT NULL,
-  `course_capacity` INT NOT NULL,
-  `course_score` INT NOT NULL,
-  `course_classroom` VARCHAR(255) NULL DEFAULT NULL,
-  `course_status` TINYINT NOT NULL,
-  `createdate` DATETIME NOT NULL,
-  `updatedate` DATETIME NULL DEFAULT NULL,
-  PRIMARY KEY (`course_no`) USING BTREE,
-  INDEX `IDX_COURSE_PROFESSOR` (`professor_user_no`) USING BTREE,
-  INDEX `IDX_COURSE_YEAR_SEMESTER` (`course_year`, `course_semester`) USING BTREE
+CREATE TABLE tb_course (
+    course_no INT NOT NULL AUTO_INCREMENT,
+    professor_user_no INT NOT NULL,
+    course_year INT NOT NULL,
+    course_semester TINYINT NOT NULL,
+    course_name VARCHAR(200) NOT NULL,
+    course_description TEXT NULL,
+    course_capacity INT NOT NULL,
+    course_score INT NOT NULL,
+    course_classroom VARCHAR(200) NULL,
+    course_status TINYINT NOT NULL,
+    createdate DATETIME NOT NULL,
+    updatedate DATETIME NULL,
+    PRIMARY KEY (course_no),
+    INDEX IDX_COURSE_PROFESSOR (professor_user_no),
+    INDEX IDX_COURSE_YEAR_SEMESTER (course_year, course_semester),
+    CONSTRAINT FK_COURSE_PROFESSOR
+        FOREIGN KEY (professor_user_no)
+        REFERENCES tb_sysuser(user_no)
+);
+
+
+---
+
+CREATE TABLE tb_course_notice (
+    course_notice_no INT NOT NULL AUTO_INCREMENT,
+    course_no INT NOT NULL,
+    writer_user_no INT NOT NULL,
+    course_notice_title VARCHAR(200) NOT NULL,
+    course_notice_content TEXT NULL,
+    course_notice_view_count INT NOT NULL,
+    createdate DATETIME NOT NULL,
+    updatedate DATETIME NULL,
+    PRIMARY KEY (course_notice_no),
+    INDEX IDX_COURSE_NOTICE_COURSE (course_no),
+    CONSTRAINT FK_NOTICE_COURSE
+        FOREIGN KEY (course_no)
+        REFERENCES tb_course(course_no),
+    CONSTRAINT FK_NOTICE_WRITER
+        FOREIGN KEY (writer_user_no)
+        REFERENCES tb_sysuser(user_no)
+) ;
+
+---
+
+CREATE TABLE tb_lecture_video (
+    lecture_no INT NOT NULL AUTO_INCREMENT,
+    course_no INT NOT NULL,
+    lecture_title VARCHAR(200) NOT NULL,
+    lecture_description TEXT NULL,
+    lecture_sequence_no INT NOT NULL,
+    lecture_video_url VARCHAR(500) NOT NULL,
+    lecture_duration_sec INT NULL,
+    lecture_status TINYINT NOT NULL,
+    createdate DATETIME NOT NULL,
+    updatedate DATETIME NULL,
+    PRIMARY KEY (lecture_no),
+    INDEX IDX_LECTURE_VIDEO_COURSE (course_no),
+    INDEX IDX_LECTURE_VIDEO_COURSE_SEQ (course_no, lecture_sequence_no),
+    CONSTRAINT FK_LECTURE_COURSE
+        FOREIGN KEY (course_no)
+        REFERENCES tb_course(course_no)
+) ;
+
+
+---
+
+CREATE TABLE tb_grade (
+    grade_no INT NOT NULL AUTO_INCREMENT,
+    student_user_no INT NOT NULL,
+    course_no INT NOT NULL,
+    grade_value VARCHAR(20) NULL,
+    grade_score DOUBLE NULL,
+    createdate DATETIME NOT NULL,
+    PRIMARY KEY (grade_no),
+    INDEX IDX_GRADE_STUDENT (student_user_no),
+    INDEX IDX_GRADE_COURSE (course_no),
+    CONSTRAINT FK_GRADE_STUDENT
+        FOREIGN KEY (student_user_no)
+        REFERENCES tb_sysuser(user_no),
+    CONSTRAINT FK_GRADE_COURSE
+        FOREIGN KEY (course_no)
+        REFERENCES tb_course(course_no)
 );
 
 ---
 
-CREATE TABLE `tb_course_notice` (
-  `course_notice_no` INT NOT NULL AUTO_INCREMENT,
-  `course_no` INT NOT NULL,
-  `writer_user_no` INT NOT NULL,
-  `course_notice_title` VARCHAR(255) NOT NULL,
-  `course_notice_content` TEXT NULL DEFAULT NULL,
-  `course_notice_view_count` INT NOT NULL,
-  `createdate` DATETIME NOT NULL,
-  `updatedate` DATETIME NULL DEFAULT NULL,
-  PRIMARY KEY (`course_notice_no`) USING BTREE,
-  INDEX `IDX_COURSE_NOTICE_COURSE` (`course_no`) USING BTREE
+CREATE TABLE tb_course_question_answer (
+    answer_no INT NOT NULL AUTO_INCREMENT,
+    course_question_no INT NOT NULL,
+    writer_user_no INT NOT NULL,
+    answer_content TEXT NULL,
+    createdate DATETIME NOT NULL,
+    PRIMARY KEY (answer_no),
+    CONSTRAINT FK_ANSWER_QUESTION
+        FOREIGN KEY (course_question_no)
+        REFERENCES tb_course_question(course_question_no),
+    CONSTRAINT FK_ANSWER_WRITER
+        FOREIGN KEY (writer_user_no)
+        REFERENCES tb_sysuser(user_no)
 );
 
 ---
 
-CREATE TABLE `tb_lecture_video` (
-  `lecture_no` INT NOT NULL AUTO_INCREMENT,
-  `course_no` INT NOT NULL,
-  `lecture_title` VARCHAR(255) NOT NULL,
-  `lecture_description` TEXT NULL DEFAULT NULL,
-  `lecture_sequence_no` INT NOT NULL,
-  `lecture_video_url` VARCHAR(255) NOT NULL,
-  `lecture_duration_sec` INT NULL DEFAULT NULL,
-  `lecture_status` TINYINT NOT NULL,
-  `createdate` DATETIME NOT NULL,
-  `updatedate` DATETIME NULL DEFAULT NULL,
-  PRIMARY KEY (`lecture_no`) USING BTREE,
-  INDEX `IDX_LECTURE_VIDEO_COURSE` (`course_no`) USING BTREE,
-  INDEX `IDX_LECTURE_VIDEO_COURSE_SEQ` (`course_no`, `lecture_sequence_no`) USING BTREE
+CREATE TABLE tb_attendance (
+    attendance_no INT NOT NULL AUTO_INCREMENT,
+    student_user_no INT NOT NULL,
+    course_no INT NOT NULL,
+    lecture_no INT NOT NULL,
+    attendance_status TINYINT NOT NULL,
+    createdate DATETIME NOT NULL,
+    updatedate DATETIME NULL,
+    PRIMARY KEY (attendance_no),
+    UNIQUE INDEX IDX_ATTEND_SC_L (student_user_no, course_no, lecture_no),
+    INDEX IDX_ATTEND_STUDENT (student_user_no),
+    INDEX IDX_ATTEND_COURSE (course_no),
+    INDEX IDX_ATTEND_LECTURE (lecture_no),
+    CONSTRAINT FK_ATTEND_STUDENT
+        FOREIGN KEY (student_user_no)
+        REFERENCES tb_sysuser(user_no),
+    CONSTRAINT FK_ATTEND_COURSE
+        FOREIGN KEY (course_no)
+        REFERENCES tb_course(course_no),
+    CONSTRAINT FK_ATTEND_LECTURE
+        FOREIGN KEY (lecture_no)
+        REFERENCES tb_lecture_video(lecture_no)
 );
 
 ---
 
-CREATE TABLE `tb_grade` (
-  `grade_no` INT NOT NULL AUTO_INCREMENT,
-  `student_user_no` INT NOT NULL,
-  `course_no` INT NOT NULL,
-  `grade_value` VARCHAR(10) NULL DEFAULT NULL,
-  `grade_score` DOUBLE NULL DEFAULT NULL,
-  `createdate` DATETIME NOT NULL,
-  PRIMARY KEY (`grade_no`) USING BTREE,
-  INDEX `IDX_GRADE_STUDENT` (`student_user_no`) USING BTREE,
-  INDEX `IDX_GRADE_COURSE` (`course_no`) USING BTREE
-);
-
----
-
-CREATE TABLE `tb_course_question_answer` (
-  `answer_no` INT NOT NULL AUTO_INCREMENT,
-  `course_question_no` INT NOT NULL,
-  `writer_user_no` INT NOT NULL,
-  `answer_content` TEXT NULL DEFAULT NULL,
-  `createdate` DATETIME NOT NULL,
-  PRIMARY KEY (`answer_no`) USING BTREE
-);
-
----
-
-CREATE TABLE `tb_attendance` (
-  `attendance_no` INT NOT NULL AUTO_INCREMENT,
-  `student_user_no` INT NOT NULL,
-  `course_no` INT NOT NULL,
-  `lecture_no` INT NOT NULL,
-  `attendance_status` TINYINT NOT NULL,
-  `createdate` DATETIME NOT NULL,
-  `updatedate` DATETIME NULL DEFAULT NULL,
-  PRIMARY KEY (`attendance_no`) USING BTREE,
-  UNIQUE INDEX `IDX_ATTEND_STUDENT_COURSE_LECTURE` (`student_user_no`, `course_no`, `lecture_no`) USING BTREE,
-  INDEX `IDX_ATTEND_STUDENT` (`student_user_no`) USING BTREE,
-  INDEX `IDX_ATTEND_LECTURE` (`lecture_no`) USING BTREE,
-  INDEX `IDX_ATTEND_COURSE` (`course_no`) USING BTREE
-);
-
-CREATE TABLE `tb_assignment` (
-	`assignment_no` INT NOT NULL AUTO_INCREMENT,
-	`course_no` INT NOT NULL,
-	`assignment_title` VARCHAR(200) NOT NULL COLLATE 'utf8mb4_0900_ai_ci',
-	`assignment_description` TEXT NULL DEFAULT NULL COLLATE 'utf8mb4_0900_ai_ci',
-	`assignment_due_date` DATETIME NOT NULL,
-	`assignment_status` TINYINT(1) NOT NULL,
-	`createdate` DATETIME NOT NULL,
-	`updatedate` DATETIME NULL DEFAULT NULL,
-	PRIMARY KEY (`assignment_no`) USING BTREE,
-	INDEX `IDX_ASSIGNMENT_DUE` (`assignment_due_date`) USING BTREE,
-	INDEX `IDX_ASSIGNMENT_COURSE` (`course_no`) USING BTREE
+CREATE TABLE tb_assignment (
+    assignment_no INT NOT NULL AUTO_INCREMENT,
+    course_no INT NOT NULL,
+    assignment_title VARCHAR(200) NOT NULL,
+    assignment_description TEXT NULL,
+    assignment_due_date DATETIME NOT NULL,
+    assignment_status TINYINT NOT NULL,
+    createdate DATETIME NOT NULL,
+    updatedate DATETIME NULL,
+    PRIMARY KEY (assignment_no),
+    INDEX IDX_ASSIGNMENT_DUE (assignment_due_date),
+    INDEX IDX_ASSIGNMENT_COURSE (course_no),
+    CONSTRAINT FK_ASSIGNMENT_COURSE
+        FOREIGN KEY (course_no)
+        REFERENCES tb_course(course_no)
 );
