@@ -1,0 +1,12 @@
+git fetch origin main ==> main 브렌치 최신화
+git checkout main ==> main 브렌치로 변경
+git pull origin main ==> main 브렌치 데이터 당겨오기
+git checkout devjm ==> 내 브렌치로 변경
+git merge origin/main ==> 내 브렌치에 메인 브렌치 머지하기
+------ 충돌 날 경우 직접 수정 후
+
+git add src/main/resources/mapper/login/Login.xml 해도 되고 git add . 해도 됨
+git commit -m "Resolve merge conflict in Login.xml"
+git push origin devjm
+
+이렇게
