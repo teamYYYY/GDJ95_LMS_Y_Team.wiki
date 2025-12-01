@@ -60,7 +60,7 @@ CREATE TABLE `tb_sysauth_detail` (
   `auth_detail_createdate` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`auth_detail_code`),
   KEY `tb_sysauth_detail_tb_sysauth_FK` (`auth_code`),
-  CONSTRAINT `tb_sysauth_detail_tb_sysauth_FK` FOREIGN KEY (`auth_code`) REFERENCES `tb_sysauth` (`auth_code`) ON DELETE RESTRICT ON UPDATE RESTRICT
+  CONSTRAINT `tb_sysauth_detail_tb_sysauth_FK` FOREIGN KEY (`auth_code`) REFERENCES `tb_sysauth` (`auth_code`) ON DELETE RESTRICT ON UPDATE CASCADE
 );
 
 ---
