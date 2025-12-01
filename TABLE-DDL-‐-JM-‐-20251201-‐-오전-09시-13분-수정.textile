@@ -37,7 +37,7 @@ CREATE TABLE `tb_notice` (
   KEY `tb_notice_tb_sysuser_FK` (`university_writer_user_no`),
   KEY `tb_notice_tb_university_notice_priority_FK` (`university_notice_priority_code`),
   CONSTRAINT `tb_notice_tb_sysuser_FK` FOREIGN KEY (`university_writer_user_no`) REFERENCES `tb_sysuser` (`user_no`) ON DELETE RESTRICT ON UPDATE RESTRICT,
-  CONSTRAINT `tb_notice_tb_university_notice_priority_FK` FOREIGN KEY (`university_notice_priority_code`) REFERENCES `tb_university_notice_priority` (`university_notice_priority_code`) ON DELETE RESTRICT ON UPDATE CASCADE
+  CONSTRAINT `tb_notice_tb_university_notice_priority_FK` FOREIGN KEY (`university_notice_priority_code`) REFERENCES `tb_university_notice_priority` (`university_notice_priority_code`) ON DELETE RESTRICT ON UPDATE RESTRICT
 );
 
 ---
