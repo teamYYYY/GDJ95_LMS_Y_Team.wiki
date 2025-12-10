@@ -1,3 +1,4 @@
+
 {{#useStudent}}
 			        <!-- 학생 기능 사용할 헤더 메뉴 -->
 				        <!-- 수강신청 -->
@@ -35,4 +36,21 @@
 				              border-b-2 border-transparent hover:border-blue-600 transition">
 				        <i class="fa-solid fa-table"></i> 내 시간표
 				    </a>
+			        {{/useStudent}}
+
+
+
+
+
+
+/******************************************************************************************/
+
+{{#useStudent}}
+			        <a href="/myInfo/courseManagement" class="w-full py-2.5 px-4 border border-gray-300 rounded-lg text-gray-600 text-sm hover:bg-gray-50 flex items-center gap-3 transition">
+			            <i class="fa-solid fa-book w-5"></i> 학점 관리
+			        </a>
+			        <a id="certificateLink" href="/main/certificateOfGraduation"
+			           class="w-full py-2.5 px-4 border border-gray-300 rounded-lg text-gray-600 text-sm hover:bg-gray-50 flex items-center gap-3 transition">
+			            <i class="fa-solid fa-file-lines w-5"></i> 졸업증명서 발급
+			   		</a>
 			        {{/useStudent}}
